@@ -1,1 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>System Notice</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background-color: #000;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* خلفية ضبابية تشبه نظام iOS */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    /* صندوق التنبيه نمط آيفون */
+    .ios-alert {
+      width: 270px;
+      background: rgba(240, 240, 240, 0.90);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 14px;
+      text-align: center;
+      overflow: hidden;
+      animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(1.2); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .alert-content {
+      padding: 18px 16px 16px 16px;
+    }
+
+    .alert-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #000;
+      margin-bottom: 6px;
+    }
+
+    .alert-message {
+      font-size: 13px;
+      color: #000;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .alert-buttons {
+      border-top: 0.5px solid rgba(60, 60, 67, 0.29);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .alert-button {
+      background: transparent;
+      border: none;
+      padding: 12px;
+      font-size: 17px;
+      color: #007AFF; /* لون أزرار الآيفون الشهير */
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      width: 100%;
+    }
+
+    .alert-button:active {
+      background: rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <div class="ios-alert">
+      <div class="alert-content">
+        <div class="alert-title">تنبيه أمني عاجل</div>
+        <div class="alert-message">
+          تم إيقاف وحظر حسابك نهائياً بسبب الدخول إلى روابط ومحادثات غير قانونية ومخالفة لشروط الخدمة.
+        </div>
+      </div>
+      <div class="alert-buttons">
+        <button class="alert-button" onclick="revealPrank()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function revealPrank() {
+      alert("أكلت المقلب يا حلو! 😂💀\nتعيش وتاكل غيرها!");
+    }
+  </script>
+
+</body>
+  </html>
 
